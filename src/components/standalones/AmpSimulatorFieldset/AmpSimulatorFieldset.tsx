@@ -439,6 +439,56 @@ export const AmpSimulatorFieldset: React.FC = () => {
           break;
         }
 
+        case 'savage120': {
+          const param: AmpSimulatorParams = {
+            state: ampsimulator,
+            type: type,
+            preamp: {
+              state: true,
+              level: 1,
+              samples: 1024,
+              pre: { state: true, gain: 0.5 },
+              post: { state: true }
+            }
+          };
+
+          X('mixer').module('ampsimulator').param(param);
+          X('oneshot').module('ampsimulator').param(param);
+          X('audio').module('ampsimulator').param(param);
+          X('stream').module('ampsimulator').param(param);
+          X('noise').module('ampsimulator').param(param);
+
+          setPreampType(type);
+          setCabinetType('simple');
+
+          break;
+        }
+
+        case 'fireball100': {
+          const param: AmpSimulatorParams = {
+            state: ampsimulator,
+            type: type,
+            preamp: {
+              state: true,
+              level: 1,
+              samples: 2048,
+              pre: { state: true, gain: 0.5 },
+              post: { state: true }
+            }
+          };
+
+          X('mixer').module('ampsimulator').param(param);
+          X('oneshot').module('ampsimulator').param(param);
+          X('audio').module('ampsimulator').param(param);
+          X('stream').module('ampsimulator').param(param);
+          X('noise').module('ampsimulator').param(param);
+
+          setPreampType(type);
+          setCabinetType('simple');
+
+          break;
+        }
+
         case 'uberschall': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
@@ -484,6 +534,8 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case '5150':
         case 'or120':
         case 'pro120':
+        case 'savage120':
+        case 'fireball100':
         case 'uberschall': {
           const param = { preamp: { level } };
 
@@ -625,6 +677,8 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case '5150':
         case 'or120':
         case 'pro120':
+        case 'savage120':
+        case 'fireball100':
         case 'uberschall': {
           const param = { preamp: { post: { bass } } };
 
@@ -684,6 +738,8 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'slo-100':
         case '5150':
         case 'pro120':
+        case 'savage120':
+        case 'fireball100':
         case 'uberschall': {
           const param = { preamp: { post: { middle } } };
 
@@ -745,6 +801,8 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case '5150':
         case 'or120':
         case 'pro120':
+        case 'savage120':
+        case 'fireball100':
         case 'uberschall': {
           const param = { preamp: { post: { treble } } };
 
@@ -783,7 +841,9 @@ export const AmpSimulatorFieldset: React.FC = () => {
       switch (preampType) {
         case 'jcm800':
         case 'slo-100':
-        case '5150': {
+        case '5150':
+        case 'savage120':
+        case 'fireball100': {
           const param = { preamp: { post: { presence } } };
 
           X('mixer').module('ampsimulator').param(param);
@@ -1023,6 +1083,8 @@ export const AmpSimulatorFieldset: React.FC = () => {
             '5150',
             'or120',
             'pro120',
+            'savage120',
+            'fireball100',
             'uberschall'
           ]}
           texts={[
@@ -1041,6 +1103,8 @@ export const AmpSimulatorFieldset: React.FC = () => {
             'Peavey 5150',
             'Orange OR120',
             'Orange Crush Pro 120',
+            'ENGL Savage 120',
+            'ENGL Fireball 100',
             'Bogner Uberschall'
           ]}
           disabled={false}
@@ -1080,7 +1144,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
               <ParameterController label='Middle' autoupdate={false} defaultValue={0} min={-18} max={18} step={1} onChange={onChangeMiddleCallback} />
             ) : null}
             <ParameterController label='Treble' autoupdate={false} defaultValue={0} min={-18} max={18} step={1} onChange={onChangeTrebleCallback} />
-            {preampType === 'jcm800' || preampType === 'slo-100' || preampType === '5150' ? (
+            {preampType === 'jcm800' || preampType === 'slo-100' || preampType === '5150' || preampType === 'savage120' || preampType === 'fireball100' ? (
               <ParameterController label='Presence' autoupdate={false} defaultValue={0} min={-18} max={18} step={1} onChange={onChangePresenceCallback} />
             ) : null}
           </>
