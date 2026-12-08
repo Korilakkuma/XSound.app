@@ -15,7 +15,7 @@ import { ParameterController } from '/src/components/helpers/ParameterController
 export const AmpSimulatorFieldset: React.FC = () => {
   const [ampsimulator, setAmpsimulator] = useState<boolean>(false);
   const [preampType, setPreampType] = useState<PreampType>('jc-120');
-  const [cabinetType, setCabinetType] = useState<CabinetType | 'none'>('simple');
+  const [cabinetType, setCabinetType] = useState<CabinetType | 'none'>('none');
   const [speakerSize, setSpeakerSize] = useState<FenderSpeakerInches>(12);
 
   const dispatch = useDispatch();
@@ -90,7 +90,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -113,7 +112,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('none');
 
           break;
         }
@@ -150,7 +148,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('none');
 
           break;
         }
@@ -185,7 +182,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -220,7 +216,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -245,7 +240,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -270,7 +264,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -295,7 +288,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -334,7 +326,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('none');
 
           break;
         }
@@ -359,7 +350,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -384,7 +374,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -409,7 +398,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -434,7 +422,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -459,7 +446,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -484,7 +470,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -509,7 +494,6 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('noise').module('ampsimulator').param(param);
 
           setPreampType(type);
-          setCabinetType('simple');
 
           break;
         }
@@ -1009,25 +993,12 @@ export const AmpSimulatorFieldset: React.FC = () => {
 
   const onChangeCabinetCallback = useCallback(
     (event: React.ChangeEvent<HTMLSelectElement>) => {
-      const cabinet = event.currentTarget.value;
+      const type = event.currentTarget.value;
 
-      switch (cabinet) {
-        case 'simple': {
-          const param: AmpSimulatorParams = { cabinetType: 'simple', cabinet: { state: true } };
-
-          X('mixer').module('ampsimulator').param(param);
-          X('oneshot').module('ampsimulator').param(param);
-          X('audio').module('ampsimulator').param(param);
-          X('stream').module('ampsimulator').param(param);
-          X('noise').module('ampsimulator').param(param);
-
-          setCabinetType(cabinet);
-
-          break;
-        }
-
-        case 'filterbank': {
-          const param: AmpSimulatorParams = { cabinetType: 'filterbank', cabinet: { state: true } };
+      switch (type) {
+        case '1960AV':
+        case '1960BV': {
+          const param: AmpSimulatorParams = { cabinetType: type, cabinet: { state: true } };
 
           X('mixer').module('ampsimulator').param(param);
           X('oneshot').module('ampsimulator').param(param);
@@ -1035,7 +1006,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('stream').module('ampsimulator').param(param);
           X('noise').module('ampsimulator').param(param);
 
-          setCabinetType(cabinet);
+          setCabinetType(type);
 
           break;
         }
@@ -1049,7 +1020,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
           X('stream').module('ampsimulator').param(param);
           X('noise').module('ampsimulator').param(param);
 
-          setCabinetType(cabinet);
+          setCabinetType(type);
 
           break;
         }
@@ -1175,8 +1146,8 @@ export const AmpSimulatorFieldset: React.FC = () => {
         <Select
           label='Select Cabinet'
           value={cabinetType}
-          values={['none', 'simple', 'filterbank']}
-          texts={['None', 'Simple', 'Filter Bank']}
+          values={['none', '1960AV', '1960BV']}
+          texts={['None', 'Marshall 1960AV', 'Marshall 1960BV']}
           disabled={false}
           textTransform={false}
           onChange={onChangeCabinetCallback}
