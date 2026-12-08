@@ -71,7 +71,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'jc-120': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: 'jc-120',
+            preampType: 'jc-120',
             preamp: {
               state: true,
               volume: 0.2,
@@ -97,7 +97,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'gsp2101': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: 'gsp2101',
+            preampType: 'gsp2101',
             preamp: {
               state: true,
               air: 4,
@@ -120,7 +120,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'bassman': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: type,
+            preampType: type,
             preamp: {
               state: true,
               pre: {
@@ -155,7 +155,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'ac30': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: type,
+            preampType: type,
             preamp: {
               state: true,
               level: 1,
@@ -189,7 +189,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'dr103': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: type,
+            preampType: type,
             preamp: {
               state: true,
               level: 1,
@@ -223,7 +223,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'jtm45': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: 'jtm45',
+            preampType: 'jtm45',
             preamp: {
               state: true,
               level: 1,
@@ -247,7 +247,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'jmp': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: 'jmp',
+            preampType: 'jmp',
             preamp: {
               state: true,
               level: 1,
@@ -271,7 +271,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'jcm800': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: 'jcm800',
+            preampType: 'jcm800',
             preamp: {
               state: true,
               level: 1,
@@ -296,7 +296,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'rectifier': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: type,
+            preampType: type,
             preamp: {
               state: true,
               pre: {
@@ -333,7 +333,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'slo-100': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: type,
+            preampType: type,
             preamp: {
               state: true,
               level: 1,
@@ -357,7 +357,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case '5150': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: type,
+            preampType: type,
             preamp: {
               state: true,
               level: 1,
@@ -381,7 +381,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'or120': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: type,
+            preampType: type,
             preamp: {
               state: true,
               level: 1,
@@ -405,7 +405,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'pro120': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: type,
+            preampType: type,
             preamp: {
               state: true,
               level: 1,
@@ -429,7 +429,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'savage120': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: type,
+            preampType: type,
             preamp: {
               state: true,
               level: 1,
@@ -453,7 +453,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'fireball100': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: type,
+            preampType: type,
             preamp: {
               state: true,
               level: 1,
@@ -477,7 +477,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case 'uberschall': {
           const param: AmpSimulatorParams = {
             state: ampsimulator,
-            type: type,
+            preampType: type,
             preamp: {
               state: true,
               level: 1,
