@@ -996,6 +996,8 @@ export const AmpSimulatorFieldset: React.FC = () => {
       const type = event.currentTarget.value;
 
       switch (type) {
+        case '1960A':
+        case '1960B':
         case '1960AV':
         case '1960BV': {
           const param: AmpSimulatorParams = { cabinetType: type, cabinet: { state: true } };
@@ -1146,8 +1148,8 @@ export const AmpSimulatorFieldset: React.FC = () => {
         <Select
           label='Select Cabinet'
           value={cabinetType}
-          values={['none', '1960AV', '1960BV']}
-          texts={['None', 'Marshall 1960AV', 'Marshall 1960BV']}
+          values={['none', '1960A', '1960B', '1960AV', '1960BV']}
+          texts={['None', 'Marshall 1960A', 'Marshall 1960B', 'Marshall 1960AV', 'Marshall 1960BV']}
           disabled={false}
           textTransform={false}
           onChange={onChangeCabinetCallback}
