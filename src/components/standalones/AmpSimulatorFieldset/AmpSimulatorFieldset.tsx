@@ -1001,7 +1001,9 @@ export const AmpSimulatorFieldset: React.FC = () => {
         case '1960A':
         case '1960B':
         case '1960AV':
-        case '1960BV': {
+        case '1960BV':
+        case 'mark1x12':
+        case 'rectifier4x12': {
           const param: AmpSimulatorParams = { cabinetType: type, cabinet: { state: true } };
 
           X('mixer').module('ampsimulator').param(param);
@@ -1150,7 +1152,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
         <Select
           label='Select Cabinet'
           value={cabinetType}
-          values={['none', 'twin2x12', 'bassman4x10', '1960A', '1960B', '1960AV', '1960BV']}
+          values={['none', 'twin2x12', 'bassman4x10', '1960A', '1960B', '1960AV', '1960BV', 'mark1x12', 'rectifier4x12']}
           texts={[
             'None',
             'Fender Twin Reverb 2x12 Open-Back',
@@ -1158,7 +1160,9 @@ export const AmpSimulatorFieldset: React.FC = () => {
             'Marshall 1960A',
             'Marshall 1960B',
             'Marshall 1960AV',
-            'Marshall 1960BV'
+            'Marshall 1960BV',
+            'Mesa/Boogie Mark 1x12 Black Shadow MC-90',
+            'Mesa/Boogie Rectifier 4x12 Celestion Vintage 30'
           ]}
           disabled={false}
           textTransform={false}
