@@ -996,6 +996,7 @@ export const AmpSimulatorFieldset: React.FC = () => {
       const type = event.currentTarget.value;
 
       switch (type) {
+        case 'jc-1202x12':
         case 'twin2x12':
         case 'bassman4x10':
         case '1960A':
@@ -1152,9 +1153,10 @@ export const AmpSimulatorFieldset: React.FC = () => {
         <Select
           label='Select Cabinet'
           value={cabinetType}
-          values={['none', 'twin2x12', 'bassman4x10', '1960A', '1960B', '1960AV', '1960BV', 'mark1x12', 'rectifier4x12']}
+          values={['none', 'jc-1202x12', 'twin2x12', 'bassman4x10', '1960A', '1960B', '1960AV', '1960BV', 'mark1x12', 'rectifier4x12']}
           texts={[
             'None',
+            'Roland JC-120 2x12 Open-Back',
             'Fender Twin Reverb 2x12 Open-Back',
             'Fender Bassman 4x10 Open-Back',
             'Marshall 1960A',
